@@ -251,11 +251,8 @@
         </div>
         <div class="navbar-nav">
             <a href="{{ route('staff.dashboard') }}" class="nav-link active">Dashboard</a>
-            <a href="#" class="nav-link">Tours</a>
             <a href="{{ route('packages.index') }}" class="nav-link">Packages</a>
-            <a href="#" class="nav-link">Bookings</a>
-            <a href="#" class="nav-link">Wildlife</a>
-            <a href="#" class="nav-link">Reports</a>
+            <a href="{{ route('bookings.manage') }}" class="nav-link">Bookings</a>
             <div class="user-info">
                 <i class="fas fa-user-tie"></i> {{ $staff->park_name }}
             </div>
@@ -304,27 +301,6 @@
                 </a>
             </div>
 
-            <div class="dashboard-card">
-                <div class="card-icon">
-                    <i class="fas fa-users"></i>
-                </div>
-                <h3 class="card-title">Visitors</h3>
-                <p class="card-content">Monitor visitor flow, check-ins, and visitor safety protocols throughout the park.</p>
-                <a href="#" class="btn-primary">
-                    <i class="fas fa-eye"></i> Visitor Management
-                </a>
-            </div>
-
-            <div class="dashboard-card">
-                <div class="card-icon">
-                    <i class="fas fa-route"></i>
-                </div>
-                <h3 class="card-title">Safari Tours</h3>
-                <p class="card-content">Schedule and manage safari tours, assign guides, and track tour activities.</p>
-                <a href="#" class="btn-primary">
-                    <i class="fas fa-compass"></i> Tour Management
-                </a>
-            </div>
 
             <div class="dashboard-card">
                 <div class="card-icon">
@@ -332,19 +308,8 @@
                 </div>
                 <h3 class="card-title">Bookings</h3>
                 <p class="card-content">View and manage customer bookings, confirm reservations, and handle cancellations.</p>
-                <a href="#" class="btn-primary">
+                <a href="{{ route('bookings.manage') }}" class="btn-primary">
                     <i class="fas fa-list"></i> View Bookings
-                </a>
-            </div>
-
-            <div class="dashboard-card">
-                <div class="card-icon">
-                    <i class="fas fa-tools"></i>
-                </div>
-                <h3 class="card-title">Park Maintenance</h3>
-                <p class="card-content">Schedule and track maintenance activities for park facilities and equipment.</p>
-                <a href="#" class="btn-primary">
-                    <i class="fas fa-wrench"></i> Maintenance Log
                 </a>
             </div>
 
@@ -359,38 +324,6 @@
                 </a>
             </div>
 
-            <div class="dashboard-card">
-                <div class="card-icon">
-                    <i class="fas fa-camera"></i>
-                </div>
-                <h3 class="card-title">Photo Gallery</h3>
-                <p class="card-content">Manage and upload photos from safari tours and wildlife sightings for marketing.</p>
-                <a href="#" class="btn-primary">
-                    <i class="fas fa-images"></i> Manage Photos
-                </a>
-            </div>
-
-            <div class="dashboard-card">
-                <div class="card-icon">
-                    <i class="fas fa-paw"></i>
-                </div>
-                <h3 class="card-title">Wildlife Tracking</h3>
-                <p class="card-content">Log wildlife sightings, track animal behavior, and maintain wildlife records.</p>
-                <a href="#" class="btn-primary">
-                    <i class="fas fa-binoculars"></i> Wildlife Log
-                </a>
-            </div>
-
-            <div class="dashboard-card">
-                <div class="card-icon">
-                    <i class="fas fa-chart-bar"></i>
-                </div>
-                <h3 class="card-title">Reports & Analytics</h3>
-                <p class="card-content">Generate reports on visitor statistics, revenue, bookings, and park performance.</p>
-                <a href="#" class="btn-primary">
-                    <i class="fas fa-chart-line"></i> View Reports
-                </a>
-            </div>
         </div>
     </div>
 

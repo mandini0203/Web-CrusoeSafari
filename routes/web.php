@@ -7,7 +7,11 @@ use App\Http\Controllers\Customer\CustomerProfileController;
 use App\Http\Controllers\Staff\StaffDashboardController;
 use App\Http\Controllers\PackageController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\BookingManagementController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminUserController;
+use App\Http\Controllers\GalleryController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -87,6 +91,55 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/booking/{booking}/success', [BookingController::class, 'success'])->name('bookings.success');
 });
 
+// Booking Management Routes - Unified for both customers and park staff
+Route::middleware(['auth', 'verified'])->group(function () {
+    // Main booking management page - accessible by both customers and park staff
+    Route::get('/bookings', [BookingManagementController::class, 'index'])->name('bookings.manage');
+    
+    // Booking details - accessible by booking owner (customer) or package owner (park staff)
+    Route::get('/bookings/{booking}', [BookingManagementController::class, 'show'])->name('bookings.show');
+    
+    // Customer-only routes
+    Route::delete('/bookings/{booking}', [BookingManagementController::class, 'destroy'])
+        ->name('bookings.cancel')
+        ->middleware('role:customer'); // Only customers can cancel their bookings
+    
+    // Park staff-only routes
+    Route::patch('/bookings/{booking}/status', [BookingManagementController::class, 'updateStatus'])
+        ->name('bookings.update-status')
+        ->middleware('role:park_staff'); // Only park staff can update status
+    
+    Route::get('/bookings/export/csv', [BookingManagementController::class, 'export'])
+        ->name('bookings.export')
+        ->middleware('role:park_staff'); // Only park staff can export
+});
+
+// Admin routes
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/users', [AdminDashboardController::class, 'users'])->name('users');
+    Route::get('/packages', [AdminDashboardController::class, 'packages'])->name('packages');
+    Route::get('/bookings', [AdminDashboardController::class, 'bookings'])->name('bookings');
+    
+    // User management
+    Route::get('/users/{user}', [AdminUserController::class, 'show'])->name('users.show');
+    Route::get('/create-park-staff', [AdminUserController::class, 'createParkStaff'])->name('create-park-staff');
+    Route::post('/create-park-staff', [AdminUserController::class, 'storeParkStaff'])->name('store-park-staff');
+    Route::delete('/users/{user}/delete-park-staff', [AdminUserController::class, 'deleteParkStaff'])->name('delete-park-staff');
+    
+    // Gallery management
+    Route::get('/gallery', [GalleryController::class, 'adminIndex'])->name('gallery');
+    Route::get('/gallery/create', [GalleryController::class, 'create'])->name('gallery.create');
+    Route::post('/gallery', [GalleryController::class, 'store'])->name('gallery.store');
+    Route::get('/gallery/{image}/edit', [GalleryController::class, 'edit'])->name('gallery.edit');
+    Route::put('/gallery/{image}', [GalleryController::class, 'update'])->name('gallery.update');
+    Route::delete('/gallery/{image}', [GalleryController::class, 'destroy'])->name('gallery.destroy');
+    Route::patch('/gallery/{image}/toggle-status', [GalleryController::class, 'toggleStatus'])->name('gallery.toggle-status');
+    Route::patch('/gallery/{image}/toggle-featured', [GalleryController::class, 'toggleFeatured'])->name('gallery.toggle-featured');
+});
+
+// Public gallery route
+Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery.index');
 // Remove the test route in production - keeping for now but commented out
 /*
 Route::post('/test-profile-update', function(Request $request) {
@@ -102,3 +155,4 @@ Route::post('/test-profile-update', function(Request $request) {
 */
 
 require __DIR__.'/auth.php';
+

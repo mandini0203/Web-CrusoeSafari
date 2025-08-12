@@ -697,10 +697,10 @@
                 <div class="hidden lg:flex items-center">
                     <ul class="navbar-nav">
                         <li><a class="nav-link" href="#home">Home</a></li>
-                        <li><a class="nav-link" href="#bookings">Bookings</a></li>
+                        <li><a class="nav-link" href="{{ route('bookings.manage') }}">Bookings</a></li>
                         <li><a class="nav-link" href="#activities">Activities</a></li>
-                        <li><a class="nav-link" href="#gallery">Gallery</a></li>
-                        <li><a class="nav-link" href="#about">About</a></li>
+                        
+                        <li><a class="nav-link" href="#footer">About</a></li>
                     </ul>
                     
                     <!-- Profile Dropdown -->
@@ -772,7 +772,7 @@
                         <i class="fas fa-camera"></i>
                         Explore Activities
                     </a>
-                    <a href="#book" class="btn-secondary">Book Safari</a>
+                    <a href="{{ route('customer.safari.tours') }}" class="btn-secondary">Book Safari</a>
                 </div>
             </div>
         </div>
@@ -823,7 +823,7 @@
                             Embark on guided wildlife tours through pristine national parks. Spot leopards, elephants, and exotic birds in their natural habitat with expert naturalists.
                         </p>
                         <a href="{{ route('customer.safari.tours') }}" class="activity-btn">
-                            Explore Tours <i class="fas fa-arrow-right ml-2"></i>
+                            Book now <i class="fas fa-arrow-right ml-2"></i>
                         </a>
                     </div>
                 </div>
@@ -840,7 +840,7 @@
                         <p class="activity-description">
                             Experience thrilling game drives in specially equipped vehicles. Navigate through diverse terrains and witness wildlife behavior up close.
                         </p>
-                        <a href="#" class="activity-btn">
+                        <a href="{{ route('customer.safari.tours') }}" class="activity-btn">
                             Book Now <i class="fas fa-arrow-right ml-2"></i>
                         </a>
                     </div>
@@ -853,11 +853,11 @@
                         </div>
                     </div>
                     <div class="activity-content">
-                        <h3 class="activity-title">Boat Now</h3>
+                        <h3 class="activity-title">Boat Safari</h3>
                         <p class="activity-description">
                             Navigate serene waterways and mangrove forests. Discover aquatic wildlife, crocodiles, and water birds in peaceful river ecosystems.
                         </p>
-                        <a href="tours.html" class="activity-btn">
+                        <a href="{{ route('customer.safari.tours') }}" class="activity-btn">
                             Book Now <i class="fas fa-arrow-right ml-2"></i>
                         </a>
                     </div>
@@ -875,7 +875,7 @@
                         <p class="activity-description">
                             Experience the mysterious world of nocturnal wildlife. Spot elusive creatures that come alive after dark with specialized night vision equipment.
                         </p>
-                        <a href="#" class="activity-btn">
+                        <a href="{{ route('customer.safari.tours') }}" class="activity-btn">
                             Book Now <i class="fas fa-arrow-right ml-2"></i>
                         </a>
                     </div>
@@ -885,7 +885,7 @@
     </section>
 
     <!-- Footer -->
-    <footer style="background-color: var(--primary-green); border-top: 1px solid rgba(132, 169, 114, 0.2);">
+    <footer style="background-color: var(--primary-green); border-top: 1px solid rgba(132, 169, 114, 0.2);" id = "footer">
         <div class="container mx-auto px-4 py-16">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <div class="footer-section">

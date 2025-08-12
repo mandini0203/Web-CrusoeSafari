@@ -82,4 +82,9 @@ class User extends Authenticatable
         return $this->hasMany(Booking::class, 'customer_user_id');
     }
 
+    public function galleryImages()
+    {
+        return $this->hasMany(GalleryImage::class, 'uploaded_by');
+    }
+
 }

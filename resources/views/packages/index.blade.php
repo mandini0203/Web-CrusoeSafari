@@ -771,7 +771,7 @@
                 <div class="hidden lg:flex items-center">
                     <ul class="navbar-nav">
                         <li><a class="nav-link" href="{{ route('customer.dashboard') }}">Home</a></li>
-                        <li><a class="nav-link" href="#bookings">Bookings</a></li>
+                        <li><a class="nav-link" href="{{ route('bookings.manage') }}">Bookings</a></li>
                         <li><a class="nav-link active" href="{{ route('customer.safari.tours') }}">Tours</a></li>
                         <li><a class="nav-link" href="#gallery">Gallery</a></li>
                         <li><a class="nav-link" href="#about">About</a></li>

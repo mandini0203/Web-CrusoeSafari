@@ -630,7 +630,7 @@
                     <h1 class="hero-title animate-on-scroll">Your Ultimate Sri Lankan Forest Safari Adventure Starts Here</h1>
                     <p class="hero-subtitle animate-on-scroll delay-200">Experience seamless online booking and efficient management for your next wildlife journey.</p>
                     <div class="flex flex-col sm:flex-row gap-4 justify-center animate-on-scroll delay-300">
-                        <a href="#booking" class="btn-primary-custom">Book Your Safari Now</a>
+                        <a href="{{route('login')}}" class="btn-primary-custom">Book Your Safari Now</a>
                         <a href="#about" class="btn-outline-custom">Learn More</a>
                     </div>
                 </div>
@@ -816,8 +816,8 @@
             <p class="section-subtitle animate-on-scroll delay-100">Ready to transform your safari business? Contact us to learn more about implementing the Forest Safari Management System.</p>
             
             <div class="flex flex-col sm:flex-row gap-6 justify-center animate-on-scroll delay-200">
-                <a href="#booking" class="btn-primary-custom">Start Your Journey</a>
-                <a href="#operators" class="btn-outline-custom">For Operators</a>
+                <a href="{{route('login')}}" class="btn-primary-custom">Start Your Journey</a>
+                <a href="{{ route('register', ['role' => 'park_staff']) }}" class="btn-outline-custom">For Operators</a>
             </div>
         </div>
     </section>

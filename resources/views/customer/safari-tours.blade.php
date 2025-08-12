@@ -574,6 +574,110 @@
             animation: spin 1s linear infinite;
         }
 
+        
+        .footer-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--light-cream);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            opacity: 0.8;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-orange);
+            opacity: 1;
+            transform: translateX(5px);
+        }
+
+        .footer-social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(132, 169, 114, 0.2);
+            border: 1px solid rgba(132, 169, 114, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-orange);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social-link:hover {
+            background: var(--accent-orange);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(132, 169, 114, 0.3);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            opacity: 0.9;
+        }
+
+        .contact-item i {
+            color: var(--accent-orange);
+            width: 20px;
+            margin-top: 2px;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            background: rgba(245, 243, 240, 0.1);
+            border: 2px solid rgba(132, 169, 114, 0.3);
+            border-radius: 8px 0 0 8px;
+            color: var(--text-light);
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .newsletter-input:focus {
+            border-color: var(--accent-orange);
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(232, 230, 227, 0.6);
+        }
+
+        .newsletter-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--accent-orange);
+            color: white;
+            border: none;
+            border-radius: 0 8px 8px 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .newsletter-btn:hover {
+            background: #6d8a5e;
+            transform: translateY(-2px);
+        }
+
         @keyframes spin {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
@@ -598,9 +702,9 @@
                 <div class="hidden lg:flex items-center">
                     <ul class="navbar-nav">
                         <li><a class="nav-link" href="{{ route('customer.dashboard') }}">Home</a></li>
-                        <li><a class="nav-link" href="#bookings">Bookings</a></li>
+                        <li><a class="nav-link" href="{{ route('bookings.manage') }}">Bookings</a></li>
                         <li><a class="nav-link active" href="#tours">Tours</a></li>
-                        <li><a class="nav-link" href="#gallery">Gallery</a></li>
+                        
                         <li><a class="nav-link" href="#about">About</a></li>
                     </ul>
                     
@@ -636,9 +740,9 @@
                 <div id="navbarNav" class="hidden absolute top-full left-0 w-full bg-primary-green lg:hidden">
                     <ul class="navbar-nav flex flex-col">
                         <li><a class="nav-link block px-4 py-3" href="{{ route('customer.dashboard') }}">Home</a></li>
-                        <li><a class="nav-link block px-4 py-3" href="#bookings">Bookings</a></li>
+                        <li><a class="nav-link block px-4 py-3" href="{{ route('bookings.manage') }}">Bookings</a></li>
                         <li><a class="nav-link active block px-4 py-3" href="#tours">Tours</a></li>
-                        <li><a class="nav-link block px-4 py-3" href="#gallery">Gallery</a></li>
+                        <li><a class="nav-link block px-4 py-3" href="{{ route('gallery.index') }}">Gallery</a></li>
                         <li><a class="nav-link block px-4 py-3" href="#about">About</a></li>
                         <li><a class="nav-link block px-4 py-3" href="{{ route('customer.profile.edit') }}">Profile</a></li>
                     </ul>
@@ -650,7 +754,8 @@
     <!-- Page Header -->
     <div class="page-header">
         <div class="container mx-auto px-4">
-            <h1 class="page-title">Safari Tours</h1>
+            <h1 class="page-title">Book your Safari
+            </h1>
             <p class="page-subtitle">
                 Welcome {{ $customer->name }}! Discover the magnificent wildlife of Sri Lanka's pristine forests. Choose your preferred destination and embark on an unforgettable safari adventure.
             </p>
@@ -672,12 +777,7 @@
                 <div class="forest-grid">
                     @foreach($availableParks as $index => $parkUser)
                         <div class="forest-card" data-park-id="{{ $parkUser->id }}" data-park-name="{{ $parkUser->parkStaff->park_name }}">
-                            <div class="forest-image">
-                                <img src="{{ asset('images/park' . (($index % 4) + 1) . '.jpg') }}" alt="{{ $parkUser->parkStaff->park_name }}" onerror="this.src='{{ asset('images/bg3.jpg') }}'">
-                                <div class="forest-overlay">
-                                    <i class="fas fa-tree text-4xl" style="color: var(--accent-orange);"></i>
-                                </div>
-                            </div>
+                            
                             <div class="forest-content">
                                 <h3 class="forest-title">{{ $parkUser->parkStaff->park_name }}</h3>
                                 <div class="forest-location">
@@ -712,6 +812,107 @@
             @endif
         </div>
     </div>
+        <footer style="background-color: var(--primary-green); border-top: 1px solid rgba(132, 169, 114, 0.2);">
+        <div class="container mx-auto px-4 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="footer-section">
+                    <div class="mb-6">
+                        <img src="{{ asset('images/logo.png') }}" alt="Crusoe Safari" class="w-40 h-20">
+                    </div>
+                    <p class="opacity-80 mb-6 leading-relaxed" style="color: var(--text-light);">
+                        Experience the ultimate Sri Lankan wildlife adventure with Crusoe Safari. We provide authentic, sustainable wildlife experiences that connect you with nature.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="footer-social-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="footer-social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="footer-social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="footer-social-link">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#booking">Book Safari</a></li>
+                        <li><a href="#activities">Activities</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Safari Activities</h3>
+                    <ul class="footer-links">
+                        <li><a href="#tours">Safari Tours</a></li>
+                        <li><a href="#drives">Game Drives</a></li>
+                        <li><a href="#boat">Boat Safari</a></li>
+                        <li><a href="#night">Night Drives</a></li>
+                        <li><a href="#camping">Safari Camping</a></li>
+                        <li><a href="#photography">Wildlife Photography</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Contact Info</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>123 Safari Avenue<br>Colombo, Sri Lanka</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+94 11 234 5678</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@crusoesafari.lk</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <span>24/7 Support Available</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid rgba(132, 169, 114, 0.2); margin-top: 3rem; padding-top: 2rem;">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <div class="mb-4 md:mb-0">
+                        <h4 class="font-semibold text-lg mb-2" style="color: var(--light-cream);">Stay Updated</h4>
+                        <p class="opacity-80" style="color: var(--text-light);">Get the latest wildlife updates and exclusive safari offers</p>
+                    </div>
+                    <div class="flex w-full md:w-auto">
+                        <input type="email" placeholder="Enter your email" class="newsletter-input">
+                        <button class="newsletter-btn">
+                            Subscribe <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="background-color: var(--dark-green); border-top: 1px solid rgba(132, 169, 114, 0.1); padding: 1.5rem 0;">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row items-center justify-between opacity-70" style="color: var(--text-light);">
+                    <p>&copy; 2024 Crusoe Safari. All rights reserved.</p>
+                    <div class="flex space-x-6 mt-4 md:mt-0">
+                        <a href="#privacy" class="hover:text-accent-orange transition-colors">Privacy Policy</a>
+                        <a href="#terms" class="hover:text-accent-orange transition-colors">Terms of Service</a>
+                        <a href="#cookies" class="hover:text-accent-orange transition-colors">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
 
     <script>
        

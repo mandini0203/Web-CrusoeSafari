@@ -429,7 +429,8 @@
                         <div class="form-group">
                             <label for="contact_phone" class="form-label">Phone Number *</label>
                             <input type="tel" id="contact_phone" name="contact_phone" class="form-input" 
-                                   value="{{ old('contact_phone') }}" placeholder="+94 77 123 4567" required>
+                             value="{{ old('contact_phone') }}" placeholder="123-456-7890" required maxlength="12">
+
                             @error('contact_phone')
                                 <div class="error-text">{{ $message }}</div>
                             @enderror
@@ -496,6 +497,20 @@
             
             // Update estimate display if you want to show it
             console.log('Estimated Total: Rs.', total.toFixed(2));
+        }
+
+        const phoneInput = document.getElementById('contact_phone');
+        function formatPhone(v) {
+            let value = v.replace(/\D/g, '').slice(0, 10);
+            if (value.length > 6) return value.replace(/(\d{3})(\d{3})(\d{1,4})/, '$1-$2-$3');
+            if (value.length > 3) return value.replace(/(\d{3})(\d{1,3})/, '$1-$2');
+            return value;
+        }
+        if (phoneInput) {
+            phoneInput.value = formatPhone(phoneInput.value || '');
+            phoneInput.addEventListener('input', (e) => {
+                e.target.value = formatPhone(e.target.value);
+            });
         }
 
         // Initialize selected services on page load

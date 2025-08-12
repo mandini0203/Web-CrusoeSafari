@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Providers\RouteServiceProvider;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -28,9 +29,19 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        // Custom redirect logic based on user role
         $user = Auth::user();
+        
+        if ($user->hasRole('admin')) {
+            return redirect()->intended(route('admin.dashboard'));
+        } elseif ($user->hasRole('park_staff')) {
+            return redirect()->intended(route('staff.dashboard'));
+        } elseif ($user->hasRole('customer')) {
+            return redirect()->intended(route('customer.dashboard'));
+        }
 
-        return $this->redirectToDashboard($user);
+        // Fallback to default
+        return redirect()->intended(RouteServiceProvider::HOME);
     }
 
     /**
@@ -45,22 +56,5 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerateToken();
 
         return redirect('/');
-    }
-
-    /**
-     * Redirect to appropriate dashboard based on user role
-     */
-    private function redirectToDashboard($user): RedirectResponse
-    {
-        switch ($user->role) {
-            case 'customer':
-                return redirect()->route('customer.dashboard');
-            case 'park_staff':
-                return redirect()->route('staff.dashboard');
-            case 'admin':
-                return redirect()->route('admin.dashboard');
-            default:
-                return redirect()->route('dashboard');
-        }
     }
 }

@@ -327,48 +327,6 @@
                 </div>
             @endif
 
-            <!-- Profile Information Section -->
-            <div class="form-section">
-                <h3 class="section-title">
-                    <i class="fas fa-user"></i>
-                    Profile Information
-                </h3>
-                
-                <form method="POST" action="{{ route('customer.profile.update') }}">
-                    @csrf
-                    @method('PATCH')
-
-                    <div class="form-group">
-                        <label for="name" class="form-label">Full Name</label>
-                        <input 
-                            type="text" 
-                            class="form-control" 
-                            id="name" 
-                            value="{{ old('name', $customer->name) }}" 
-                            placeholder="Enter your full name" 
-                            required
-                        >
-                    </div>
-
-                    <div class="form-group">
-                        <label for="email" class="form-label">Email Address</label>
-                        <input 
-                            type="email" 
-                            class="form-control" 
-                            id="email" 
-                            name="email" 
-                            value="{{ old('email', $user->email) }}" 
-                            placeholder="Enter your email" 
-                            required
-                        >
-                    </div>
-
-                    <button type="submit" class="btn-primary-custom">
-                        <i class="fas fa-save"></i>
-                        Update Profile
-                    </button>
-                </form>
-            </div>
 
             <!-- Password Change Section -->
             <div class="form-section">

@@ -314,6 +314,7 @@
                             value="{{ old('contact_number') }}" 
                             placeholder="Enter contact number" 
                             required
+                            maxlength="12"
                         >
                     </div>
                 @endif
@@ -421,6 +422,21 @@
                 submitBtn.disabled = false;
             }, 10000);
         });
+
+        document.getElementById('contact_number').addEventListener('input', function (e) {
+            let value = e.target.value.replace(/\D/g, ''); // remove non-digits
+            if (value.length > 10) value = value.slice(0, 10); // limit to 10 digits
+
+            if (value.length > 6) {
+                value = value.replace(/(\d{3})(\d{3})(\d{1,4})/, '$1-$2-$3');
+            } else if (value.length > 3) {
+                value = value.replace(/(\d{3})(\d{1,3})/, '$1-$2');
+            }
+
+            e.target.value = value;
+        });
+
+        
     </script>
 </body>
 </html>

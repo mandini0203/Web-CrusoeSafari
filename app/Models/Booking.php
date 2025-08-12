@@ -32,6 +32,11 @@ class Booking extends Model
         'payment_method',
         'payment_reference',
         'payment_date',
+        'cancelled_at',
+        'cancellation_reason',
+        'staff_notes',
+        'updated_by_staff',
+        'status_updated_at',
     ];
 
     protected $casts = [
@@ -39,6 +44,8 @@ class Booking extends Model
         'booking_date' => 'date',
         'preferred_time' => 'datetime:H:i',
         'payment_date' => 'datetime',
+        'cancelled_at' => 'datetime',
+        'status_updated_at' => 'datetime',
         'base_price' => 'decimal:2',
         'additional_services_cost' => 'decimal:2',
         'tax_amount' => 'decimal:2',
@@ -61,6 +68,11 @@ class Booking extends Model
         return $this->hasMany(PaymentTransaction::class);
     }
 
+    public function updatedByStaff()
+    {
+        return $this->belongsTo(User::class, 'updated_by_staff');
+    }
+
     // Helper Methods
     public function getFormattedTotalAttribute()
     {
@@ -70,13 +82,58 @@ class Booking extends Model
     public function getStatusBadgeAttribute()
     {
         $colors = [
-            'pending' => 'bg-yellow-100 text-yellow-800',
-            'confirmed' => 'bg-green-100 text-green-800',
-            'cancelled' => 'bg-red-100 text-red-800',
-            'completed' => 'bg-blue-100 text-blue-800',
+            'pending' => 'bg-yellow-100 text-yellow-800 border-yellow-300',
+            'confirmed' => 'bg-green-100 text-green-800 border-green-300',
+            'completed' => 'bg-blue-100 text-blue-800 border-blue-300',
+            'cancelled' => 'bg-red-100 text-red-800 border-red-300',
         ];
 
-        return $colors[$this->status] ?? 'bg-gray-100 text-gray-800';
+        return $colors[$this->status] ?? 'bg-gray-100 text-gray-800 border-gray-300';
+    }
+
+    public function getPaymentStatusBadgeAttribute()
+    {
+        $colors = [
+            'pending' => 'bg-yellow-100 text-yellow-800 border-yellow-300',
+            'paid' => 'bg-green-100 text-green-800 border-green-300',
+            'failed' => 'bg-red-100 text-red-800 border-red-300',
+            'refund_pending' => 'bg-orange-100 text-orange-800 border-orange-300',
+            'refunded' => 'bg-gray-100 text-gray-800 border-gray-300',
+        ];
+
+        return $colors[$this->payment_status] ?? 'bg-gray-100 text-gray-800 border-gray-300';
+    }
+
+    public function getCanBeCancelledAttribute()
+    {
+        // Can be cancelled if:
+        // 1. Not completed
+        // 2. Not already cancelled
+        // 3. Booking date is in the future (if paid) or any time (if not paid)
+        if ($this->status === 'completed' || $this->status === 'cancelled') {
+            return false;
+        }
+
+        if ($this->payment_status === 'paid' && $this->booking_date->isPast()) {
+            return false;
+        }
+
+        return true;
+    }
+
+    public function getDaysUntilBookingAttribute()
+    {
+        return $this->booking_date->diffInDays(now(), false);
+    }
+
+    public function getFormattedBookingDateAttribute()
+    {
+        return $this->booking_date->format('l, F j, Y');
+    }
+
+    public function getFormattedPreferredTimeAttribute()
+    {
+        return $this->preferred_time ? Carbon::parse($this->preferred_time)->format('g:i A') : null;
     }
 
     // Generate unique booking reference
@@ -97,5 +154,26 @@ class Booking extends Model
         $this->total_amount = $this->base_price + $this->additional_services_cost + $this->tax_amount;
         
         return $this;
+    }
+
+    // Scope for filtering
+    public function scopeByStatus($query, $status)
+    {
+        return $query->where('status', $status);
+    }
+
+    public function scopeByPaymentStatus($query, $paymentStatus)
+    {
+        return $query->where('payment_status', $paymentStatus);
+    }
+
+    public function scopeUpcoming($query)
+    {
+        return $query->where('booking_date', '>=', now()->toDateString());
+    }
+
+    public function scopePast($query)
+    {
+        return $query->where('booking_date', '<', now()->toDateString());
     }
 }

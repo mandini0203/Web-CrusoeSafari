@@ -482,7 +482,7 @@
                 @if (Route::has('register'))
                     <p style="color: var(--text-light); opacity: 0.8;">
                         Don't have an account? 
-                        <a href="{{ route('register') }}" class="auth-link">Sign up here</a>
+                        <a href="{{ route('role.selection') }}" class="auth-link">Sign up here</a>
                     </p>
                 @endif
             </div>

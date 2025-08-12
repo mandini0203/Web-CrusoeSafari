@@ -2,23 +2,30 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
+use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Gate;
 
-class AppServiceProvider extends ServiceProvider
+class AuthServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
-    public function register(): void
-    {
-        //
-    }
-
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        //
+        $this->registerPolicies();
+
+        // Admin gates
+        Gate::define('manage-gallery', function ($user) {
+            return $user->hasRole('admin');
+        });
+
+        Gate::define('view-admin-dashboard', function ($user) {
+            return $user->hasRole('admin');
+        });
+
+        Gate::define('create-park-staff', function ($user) {
+            return $user->hasRole('admin');
+        });
+
+        Gate::define('delete-park-staff', function ($user) {
+            return $user->hasRole('admin');
+        });
     }
 }
